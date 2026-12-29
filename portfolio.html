@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerCraft - Portfolio Builder</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f5f9;
+ color:#172554;
+}
+header{
+ background:#172554;
+ color:white;
+ padding:18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+header a{color:white;text-decoration:none}
+.container{
+ max-width:1100px;
+ margin:25px auto;
+ padding:15px;
+}
+h2{color:#2563eb}
+.layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
+}
+.panel{
+ background:white;
+ padding:20px;
+ border-radius:12px;
+ box-shadow:0 3px 12px #0001;
+}
+label{
+ display:block;
+ margin-top:13px;
+ font-weight:bold;
+ font-size:14px;
+}
+input,textarea{
+ width:100%;
+ padding:12px;
+ margin-top:6px;
+ border:1px solid #cbd5e1;
+ border-radius:7px;
+ font-size:15px;
+}
+textarea{min-height:75px}
+button{
+ background:#2563eb;
+ color:white;
+ border:0;
+ padding:13px 18px;
+ border-radius:7px;
+ font-weight:bold;
+ margin-top:15px;
+ cursor:pointer;
+}
+#portfolio{
+ background:white;
+ border-radius:10px;
+ overflow:hidden;
+ color:#334155;
+}
+.hero{
+ background:#172554;
+ color:white;
+ padding:35px 20px;
+ text-align:center;
+}
+.hero h1{font-size:30px;margin:8px}
+.hero p{color:#bfdbfe}
+.content{padding:20px}
+.content h3{
+ color:#2563eb;
+ border-bottom:1px solid #ddd;
+ padding-bottom:8px;
+}
+.content p{line-height:1.6;overflow-wrap:anywhere}
+.small{color:#64748b;font-size:13px}
+@media(max-width:750px){
+ .layout{grid-template-columns:1fr}
+}
+@media print{
+ body{background:white}
+ header,.form-panel,.container>h2,
+ .container>.small,.export{display:none!important}
+ .container{margin:0;padding:0}
+ .layout{display:block}
+ .preview-panel{padding:0;box-shadow:none}
+ #portfolio{border:0}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <strong>CareerCraft.</strong>
+ <a href="index.html">← Home</a>
+</header>
+
+<div class="container">
+<h2>Portfolio Website Builder</h2>
+<p class="small">Create your personal portfolio in minutes.</p>
+
+<div class="layout">
+
+<div class="panel form-panel">
+<h3>Your Portfolio Details</h3>
+
+<label>Your Name</label>
+<input id="name" placeholder="Enter your name">
+
+<label>Professional Title</label>
+<input id="role" placeholder="e.g. Web Developer">
+
+<label>About Me</label>
+<textarea id="about" placeholder="Write about yourself"></textarea>
+
+<label>Email</label>
+<input id="email" type="email" placeholder="your@email.com">
+
+<label>Location</label>
+<input id="location" placeholder="City, State">
+
+<label>Your Skills</label>
+<textarea id="skills" placeholder="HTML, CSS, JavaScript..."></textarea>
+
+<label>Education</label>
+<textarea id="education" placeholder="Your course and college"></textarea>
+
+<label>Projects</label>
+<textarea id="projects" placeholder="Write your projects"></textarea>
+
+<label>GitHub Profile Link</label>
+<input id="github" type="url" placeholder="https://github.com/username">
+
+<label>LinkedIn Profile Link</label>
+<input id="linkedin" type="url" placeholder="https://linkedin.com/in/username">
+
+<button type="button" onclick="savePortfolio()">Save Details</button>
+<button type="button" class="export" onclick="downloadPortfolio()">Download PDF</button>
+</div>
+
+<div class="panel preview-panel">
+<h3>Live Portfolio Preview</h3>
+
+<div id="portfolio">
+<div class="hero">
+ <h1 id="p-name">Your Name</h1>
+ <p id="p-role">Your Professional Title</p>
+</div>
+
+<div class="content">
+ <h3>About Me</h3>
+ <p id="p-about">Your introduction will appear here.</p>
+
+ <h3>Skills</h3>
+ <p id="p-skills">Your skills will appear here.</p>
+
+ <h3>Education</h3>
+ <p id="p-education">Your education will appear here.</p>
+
+ <h3>Projects</h3>
+ <p id="p-projects">Your projects will appear here.</p>
+
+ <h3>Contact</h3>
+ <p id="p-email">Your email</p>
+ <p id="p-location">Your location</p>
+ <p id="p-github">GitHub profile</p>
+ <p id="p-linkedin">LinkedIn profile</p>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<script>
+const fields=[
+"name","role","about","email","location",
+"skills","education","projects","github","linkedin"
+];
+
+function updatePortfolio(){
+ const get=id=>document.getElementById(id).value.trim();
+ const set=(id,value,fallback)=>{
+  document.getElementById(id).textContent=value||fallback;
+ };
+
+ set("p-name",get("name"),"Your Name");
+ set("p-role",get("role"),"Your Professional Title");
+ set("p-about",get("about"),"Your introduction will appear here.");
+ set("p-skills",get("skills"),"Your skills will appear here.");
+ set("p-education",get("education"),"Your education will appear here.");
+ set("p-projects",get("projects"),"Your projects will appear here.");
+ set("p-email",get("email"),"Your email");
+ set("p-location",get("location"),"Your location");
+ set("p-github",get("github"),"GitHub profile");
+ set("p-linkedin",get("linkedin"),"LinkedIn profile");
+}
+
+fields.forEach(id=>{
+ document.getElementById(id)
+ .addEventListener("input",updatePortfolio);
+});
+
+function savePortfolio(){
+ updatePortfolio();
+ const data={};
+ fields.forEach(id=>{
+  data[id]=document.getElementById(id).value;
+ });
+ try{
+  localStorage.setItem("careercraftPortfolio",JSON.stringify(data));
+  alert("Portfolio details saved on this device!");
+ }catch(error){
+  alert("Could not save portfolio details.");
+ }
+}
+
+function downloadPortfolio(){
+ updatePortfolio();
+ window.print();
+}
+
+try{
+ const saved=JSON.parse(
+  localStorage.getItem("careercraftPortfolio")||"null"
+ );
+ if(saved){
+  fields.forEach(id=>{
+   document.getElementById(id).value=saved[id]||"";
+  });
+  updatePortfolio();
+ }
+}catch(error){}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | CareerCraft</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#222}
+header{background:#172554;color:white;padding:22px;text-align:center}
+nav{background:#1e3a8a;padding:14px;text-align:center}
+nav a{color:white;text-decoration:none;margin:12px}
+main{max-width:600px;margin:35px auto;padding:25px;background:white;border-radius:14px;box-shadow:0 4px 18px #0001}
+h2{color:#1e3a8a}
+input,textarea{width:100%;padding:13px;margin:9px 0 16px;border:1px solid #ccc;border-radius:7px;font-size:16px}
+button{background:#1e3a8a;color:white;border:0;padding:13px 22px;border-radius:7px;font-size:16px;cursor:pointer}
+footer{text-align:center;padding:20px;color:#666}
+</style>
+</head>
+<body>
+<header>
+<h1>Contact CareerCraft</h1>
+<p>We would love to hear from you!</p>
+</header>
+<nav>
+<a href="index.html">Home</a>
+<a href="resume.html">Resume</a>
+<a href="portfolio.html">Portfolio</a>
+<a href="tips.html">Career Tips</a>
+</nav>
+<main>
+<h2>Get in Touch</h2>
+<p>Have a question or suggestion? Send us a message.</p>
+<form id="contactForm">
+<label>Your Name</label>
+<input type="text" placeholder="Enter your name" required>
+<label>Your Email</label>
+<input type="email" placeholder="Enter your email" required>
+<label>Your Message</label>
+<textarea rows="5" placeholder="Write your message..." required></textarea>
+<button type="submit">Send Message</button>
+</form>
+<p id="status"></p>
+</main>
+<footer>© 2026 CareerCraft</footer>
+<script>
+document.getElementById("contactForm").addEventListener("submit",function(e){
+e.preventDefault();
+document.getElementById("status").textContent="Thanks! This demo form is ready, but messages are not sent yet.";
+});
+</script>
+</body>
+</html>

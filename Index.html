@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerCraft - Resume Builder</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #172554;
+}
+header {
+  background: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 10px #00000010;
+}
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: #2563eb;
+}
+nav a {
+  text-decoration: none;
+  color: #334155;
+  margin-left: 18px;
+  font-size: 14px;
+}
+.hero {
+  text-align: center;
+  padding: 85px 20px;
+  background: linear-gradient(135deg,#e0ecff,#f5f3ff);
+}
+.hero h1 {
+  font-size: 40px;
+  margin-bottom: 18px;
+}
+.hero h1 span {
+  color: #2563eb;
+}
+.hero p {
+  color: #64748b;
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 600px;
+  margin: auto;
+}
+.btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 14px 25px;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+}
+.section {
+  padding: 55px 7%;
+  text-align: center;
+}
+.section h2 {
+  font-size: 29px;
+  margin-bottom: 30px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+}
+.card {
+  background: white;
+  padding: 28px 20px;
+  border-radius: 13px;
+  box-shadow: 0 4px 15px #00000008;
+}
+.card h3 {
+  margin: 12px 0;
+}
+.card p {
+  color: #64748b;
+  line-height: 1.6;
+}
+.card a {
+  display: inline-block;
+  margin-top: 15px;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: bold;
+}
+footer {
+  background: #172554;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+@media(max-width:600px) {
+  .hero h1 {font-size: 31px;}
+  nav a {margin-left: 8px;font-size: 12px;}
+  header {padding: 16px 4%;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">CareerCraft.</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#tools">Tools</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Build Your <span>Career</span><br>With Confidence</h1>
+  <p>Create professional resumes and personal portfolios
+  easily. Start your career journey with CareerCraft.</p>
+  <a href="#tools" class="btn">Explore Tools →</a>
+</section>
+
+<section class="section" id="tools">
+  <h2>Our Career Tools</h2>
+  <div class="cards">
+
+    <div class="card">
+      <div style="font-size:35px">📄</div>
+      <h3>Resume Builder</h3>
+      <p>Create a professional resume
+      with simple steps.</p>
+      <a href="resume.html">Create Resume →</a>
+    </div>
+
+    <div class="card">
+      <div style="font-size:35px">🌐</div>
+      <h3>Portfolio Builder</h3>
+      <p>Showcase your skills and
+      projects online.</p>
+      <a href="portfolio.html">Create Portfolio →</a>
+    </div>
+
+    <div class="card">
+      <div style="font-size:35px">💡</div>
+      <h3>Career Tips</h3>
+      <p>Learn resume writing and
+      interview preparation.</p>
+      <a href="#about">Explore Tips →</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="about">
+  <h2>About CareerCraft</h2>
+  <p>Our mission is to help students and freshers
+  build their professional identity.</p>
+</section>
+
+<footer>
+  <p>© 2026 CareerCraft. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

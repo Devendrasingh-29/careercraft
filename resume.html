@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerCraft - Resume Builder</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f1f5f9;
+  color:#172554;
+}
+header{
+  background:#172554;
+  color:white;
+  padding:18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+header a{color:white;text-decoration:none}
+.container{
+  max-width:1100px;
+  margin:25px auto;
+  padding:15px;
+}
+h2{color:#2563eb}
+.builder{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+.panel{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 3px 12px #0001;
+}
+label{
+  display:block;
+  margin-top:13px;
+  font-weight:bold;
+  font-size:14px;
+}
+input,textarea{
+  width:100%;
+  padding:12px;
+  margin-top:6px;
+  border:1px solid #cbd5e1;
+  border-radius:7px;
+  font-size:15px;
+}
+textarea{min-height:75px;resize:vertical}
+button{
+  border:0;
+  padding:13px 18px;
+  background:#2563eb;
+  color:white;
+  border-radius:7px;
+  font-weight:bold;
+  margin-top:15px;
+  cursor:pointer;
+}
+.download{background:#16a34a;width:100%}
+#preview{
+  background:white;
+  padding:25px;
+  min-height:500px;
+  border:1px solid #ddd;
+  color:#222;
+  overflow-wrap:anywhere;
+}
+#preview h1{
+  color:#1e40af;
+  margin-bottom:5px;
+}
+#preview h3{
+  color:#2563eb;
+  border-bottom:1px solid #ddd;
+  padding-bottom:5px;
+}
+#preview p{line-height:1.5}
+.small{font-size:13px;color:#64748b}
+@media(max-width:750px){
+  .builder{grid-template-columns:1fr}
+}
+@media print{
+  body{background:white}
+  header,.form-panel,.container>h2,
+  .container>.small,.download{display:none!important}
+  .container{margin:0;padding:0}
+  .builder{display:block}
+  .preview-panel{
+    padding:0;
+    box-shadow:none;
+  }
+  #preview{
+    border:0;
+    padding:20px;
+    min-height:auto;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <strong>CareerCraft.</strong>
+  <a href="index.html">← Home</a>
+</header>
+
+<div class="container">
+<h2>Professional Resume Builder</h2>
+<p class="small">Enter your details and create your resume instantly.</p>
+
+<div class="builder">
+
+<div class="panel form-panel">
+<h3>Your Information</h3>
+
+<label>Full Name</label>
+<input id="name" placeholder="Enter your name">
+
+<label>Professional Title</label>
+<input id="role" placeholder="e.g. B.Tech CSE Student">
+
+<label>Email</label>
+<input id="email" type="email" placeholder="your@email.com">
+
+<label>Phone</label>
+<input id="phone" placeholder="Your phone number">
+
+<label>Location</label>
+<input id="location" placeholder="City, State">
+
+<label>Career Objective / Summary</label>
+<textarea id="summary" placeholder="Write about yourself"></textarea>
+
+<h3>Education</h3>
+<label>Degree / Course</label>
+<input id="degree" placeholder="e.g. B.Tech Computer Science">
+
+<label>College / University</label>
+<input id="college" placeholder="College name">
+
+<label>Passing Year</label>
+<input id="year" placeholder="e.g. 2030">
+
+<h3>Skills</h3>
+<label>Your Skills</label>
+<textarea id="skills" placeholder="HTML, CSS, JavaScript, C..."></textarea>
+
+<h3>Projects</h3>
+<label>Project Name</label>
+<input id="project" placeholder="Project name">
+
+<label>Project Description</label>
+<textarea id="description" placeholder="Describe your project"></textarea>
+
+<button type="button" class="download" onclick="downloadPDF()">
+Download Resume PDF
+</button>
+</div>
+
+<div class="panel preview-panel">
+<h3>Live Resume Preview</h3>
+
+<div id="preview">
+<h1 id="p-name">Your Name</h1>
+<p id="p-role">Professional Title</p>
+<p class="small" id="p-contact">Email | Phone | Location</p>
+
+<h3>Profile</h3>
+<p id="p-summary">Your career summary will appear here.</p>
+
+<h3>Education</h3>
+<p id="p-degree">Your Degree</p>
+<p id="p-college">Your College</p>
+<p id="p-year">Passing Year</p>
+
+<h3>Skills</h3>
+<p id="p-skills">Your skills will appear here.</p>
+
+<h3>Projects</h3>
+<p id="p-project">Project Name</p>
+<p id="p-description">Project description will appear here.</p>
+</div>
+
+</div>
+</div>
+</div>
+
+<script>
+const fields = [
+"name","role","email","phone","location",
+"summary","degree","college","year",
+"skills","project","description"
+];
+
+function updateResume(){
+  const get = id =>
+    document.getElementById(id).value.trim();
+
+  const set = (id,value,fallback) => {
+    document.getElementById(id).textContent =
+      value || fallback;
+  };
+
+  set("p-name",get("name"),"Your Name");
+  set("p-role",get("role"),"Professional Title");
+
+  const contact = [
+    get("email"),get("phone"),get("location")
+  ].filter(Boolean).join(" | ");
+
+  set("p-contact",contact,"Email | Phone | Location");
+  set("p-summary",get("summary"),"Your career summary will appear here.");
+  set("p-degree",get("degree"),"Your Degree");
+  set("p-college",get("college"),"Your College");
+  set("p-year",get("year"),"Passing Year");
+  set("p-skills",get("skills"),"Your skills will appear here.");
+  set("p-project",get("project"),"Project Name");
+  set("p-description",get("description"),"Project description will appear here.");
+}
+
+fields.forEach(id=>{
+  document.getElementById(id)
+    .addEventListener("input",updateResume);
+});
+
+function downloadPDF(){
+  updateResume();
+  window.print();
+}
+</script>
+
+</body>
+</html>
